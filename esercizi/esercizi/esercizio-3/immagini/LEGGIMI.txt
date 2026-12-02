@@ -1,4 +1,0 @@
-selva.svg è un disegno originale creato per l'esercizio 3, con licenza CC0 1.0:
-non riproduce nessuna delle opere del catalogo.
-Per le opere vere, usa solo immagini di cui puoi dimostrare i diritti
-e scrivi fonte e licenza nel campo "crediti" del record in dati/dati.js.
