@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinque visualizzazioni: Dante tra testi e immagini</title>
+  <!-- Gli stessi caratteri e lo stesso stile del catalogo dell'esercizio 3 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Source+Sans+3:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../stile/stile.css">
+  <!-- Leaflet: la libreria per le mappe -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <!-- TimelineJS: la libreria per le linee del tempo -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@knight-lab/timelinejs@3.9.13/dist/css/timeline.css">
+  <style>
+    /* Solo ciò che serve a questa pagina: il resto viene da stile.css */
+    .vis { padding: 8px 0 32px; border-bottom: 3px double var(--passo); }
+    .vis h2 { margin-top: 1.6em; }
+    .domanda { font-family: var(--versi); font-style: italic; font-size: 1.5rem; color: var(--inchiostro); margin: 0 0 16px; }
+    .quadro { background: #FFFFFF; border: 1px solid var(--filetto); }
+    #mappa { height: 460px; }
+    #linea { height: 560px; }
+    .quadro img { display: block; width: 100%; height: auto; }
+    .commento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .commento div { background: var(--carta); border: 1px solid var(--filetto); border-top: 3px solid var(--passo); padding: 12px 16px; }
+    .commento b { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--passo); margin-bottom: 4px; }
+    .passi-vis { color: var(--tenue); }
+    .passi-vis li { margin-bottom: 4px; }
+    .leaflet-popup-content { font-family: var(--interfaccia); color: #2A1E18; }
+    .leaflet-popup-content a { color: #23466B; }
+    @media (max-width: 760px) { .commento { grid-template-columns: 1fr; } #linea { height: 620px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="contenitore">
+      <a href="../index.html" class="marchio">Cinque visualizzazioni</a>
+      <p id="sottotitolo">della collezione «<span id="titolo-collezione">…</span>»</p>
+      <nav aria-label="In questa pagina">
+        <a href="#luoghi">Mappa</a>
+        <a href="#tipologie">RAWGraphs</a>
+        <a href="#tempo">Linea del tempo</a>
+        <a href="#rete">Rete</a>
+        <a href="#palladio">Palladio</a>
+        <a href="../index.html">Il catalogo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenitore">
+    <p class="descrizione">Cinque strumenti, cinque modi di guardare la stessa collezione. Tutte le visualizzazioni leggono gli stessi dati del catalogo: il file
+      <code>dati/dati.js</code> di questo sito, caricato da questa pagina senza farne una copia.
+      Per ciascuna: la domanda, che cosa mostra, che cosa nasconde.</p>
+
+    <!-- ============ 1. LA MAPPA CON LEAFLET ============ -->
+    <section class="vis" id="luoghi">
+      <h2>1. Mappa con Leaflet</h2>
+      <p class="domanda">Dove sono state prodotte le opere e scritti i testi?</p>
+      <div class="quadro"><div id="mappa" role="region" aria-label="Mappa dei luoghi della collezione"></div></div>
+      <p class="tenue" id="legenda-mappa"></p>
+      <div class="commento">
+        <div><b>Domanda</b>Dove nascono le opere e i testi della collezione?</div>
+        <div><b>Che cosa mostra</b>Firenze concentra tre opere del Quattrocento; Parigi le due dell'Ottocento; Ravenna è il luogo della fine del poema.</div>
+        <div><b>Che cosa nasconde</b>Il campo «luogo» è il luogo di produzione, non quello in cui le opere sono oggi (Vaticano, Uffizi, Londra). «Italia» non è un punto: il segnaposto tratteggiato è una scelta, e va dichiarata.</div>
+      </div>
+    </section>
+
+    <!-- ============ 2. IL BEESWARM CON RAWGRAPHS ============ -->
+    <section class="vis" id="tipologie">
+      <h2>2. Beeswarm con RAWGraphs</h2>
+      <p class="domanda">Come si distribuiscono nel tempo le tipologie?</p>
+      <figure class="quadro" style="margin:0">
+        <img src="tipologie.svg" alt="Grafico a sciame d'api: sull'asse orizzontale gli anni dal 1300 al 1900, una riga per tipologia. I tre testi del Poema stanno tutti intorno al 1310; le opere si distribuiscono tra il 1449 e il 1861: Dipinto murale 1449, Dipinto 1465 e 1835, Disegno 1488, Libro illustrato 1861.">
+      </figure>
+      <ol class="passi-vis">
+        <li>Scarica il CSV preparato da questa pagina con i dati di <code>dati.js</code>: <button type="button" id="scarica-raw">CSV per RAWGraphs</button></li>
+        <li>Su <a href="https://app.rawgraphs.io/">app.rawgraphs.io</a> incolla o carica il file e scegli <i>Beeswarm plot</i>.</li>
+        <li>Associa le colonne: <b>anno</b> all'asse X, <b>tipologia</b> ai gruppi, <b>tipo</b> al colore.</li>
+        <li>Esporta in SVG e salva il file come <code>tipologie.svg</code> accanto a questa pagina.</li>
+      </ol>
+      <div class="commento">
+        <div><b>Domanda</b>In quali secoli si collocano le tipologie della collezione?</div>
+        <div><b>Che cosa mostra</b>I tre testi stanno tutti tra il 1304 e il 1321; le immagini arrivano più di un secolo dopo e continuano fino al 1861: la collezione racconta la fortuna di Dante.</div>
+        <div><b>Che cosa nasconde</b>Le date incerte («1480–1495 circa») diventano un punto preciso, l'anno centrale. Sull'asse, RAWGraphs scrive gli anni all'inglese, con la virgola delle migliaia.</div>
+      </div>
+    </section>
+
+    <!-- ============ 3. LA LINEA DEL TEMPO CON TIMELINEJS ============ -->
+    <section class="vis" id="tempo">
+      <h2>3. Linea del tempo con TimelineJS</h2>
+      <p class="domanda">Che storia racconta la collezione in ordine di data?</p>
+      <div class="quadro"><div id="linea"></div></div>
+      <ol class="passi-vis">
+        <li>Questa linea del tempo è costruita direttamente da <code>dati.js</code>, senza foglio di calcolo.</li>
+        <li>Per farla con il modello Google Sheets di <a href="https://timeline.knightlab.com/">TimelineJS</a>, scarica lo stesso contenuto già nelle colonne del modello: <button type="button" id="scarica-tl">CSV per TimelineJS</button></li>
+        <li>Incolla le righe nel modello, pubblica il foglio sul web e genera il link sul sito di TimelineJS.</li>
+      </ol>
+      <div class="commento">
+        <div><b>Domanda</b>In che ordine si susseguono testi e opere?</div>
+        <div><b>Che cosa mostra</b>Il passaggio dalla scrittura alla ricezione: prima i canti, poi i ritratti fiorentini del Quattrocento, infine le illustrazioni romantiche di Parigi.</div>
+        <div><b>Che cosa nasconde</b>Ogni evento ha una sola data di inizio: la durata della composizione o della datazione incerta sopravvive solo nella data scritta sotto il titolo.</div>
+      </div>
+    </section>
+
+    <!-- ============ 4. LA RETE CON GEPHI ============ -->
+    <section class="vis" id="rete">
+      <h2>4. Rete con Gephi</h2>
+      <p class="domanda">Quali record sono legati tra loro, e attraverso che cosa?</p>
+      <figure class="quadro" style="margin:0">
+        <img src="rete.svg" alt="Rete di 24 nodi: gli otto record (opere in rosso, testi in azzurro) sono collegati ai loro soggetti (nodi piccoli) e, con linee dorate, ai collegamenti motivati. Inferno I è legato al dipinto di Domenico di Michelino (illustra) e alla Voragine di Botticelli (contesto); Inferno V alla Francesca da Rimini di Scheffer (illustra). Il soggetto Inferno unisce Doré, Botticelli e Scheffer; amore unisce Inferno V, Scheffer e Paradiso XXXIII; ritratto unisce i due ritratti fiorentini.">
+      </figure>
+      <ol class="passi-vis">
+        <li>Scarica la rete in formato GEXF, il formato di Gephi, costruita da <code>dati.js</code>: <button type="button" id="scarica-gexf">GEXF per Gephi</button>. I nodi sono i record e i soggetti; gli archi sono i soggetti di ogni record e i collegamenti, con il loro tipo.</li>
+        <li>Aprila in <a href="https://gephi.org/">Gephi</a> (programma da installare) oppure in <a href="https://lite.gephi.org/">Gephi Lite</a> (nel browser): <i>File</i>, <i>Apri</i>.</li>
+        <li>Scegli una disposizione (<i>ForceAtlas 2</i>), colora i nodi per <b>tipo</b>, dimensionali per <b>grado</b> (il numero di legami), mostra le etichette.</li>
+        <li>Esporta l'immagine in SVG. Il file <code>rete.gexf</code> di questa cartella, già disposto, si apre anche direttamente: <a href="https://lite.gephi.org/?file=https://francescatomasi1973.github.io/scrinium/esercizi/esercizio-3/visualizzazioni/rete.gexf">apri rete.gexf in Gephi Lite</a> (funziona quando la cartella è pubblicata).</li>
+      </ol>
+      <div class="commento">
+        <div><b>Domanda</b>Quali record sono legati tra loro, e attraverso che cosa?</div>
+        <div><b>Che cosa mostra</b>I collegamenti motivati sono solo tre, ma i soggetti condivisi tengono insieme tutta la collezione: «Inferno» fa da ponte tra Doré, Botticelli e Scheffer, «amore» porta fino al Paradiso, «ritratto» unisce i due ritratti fiorentini.</div>
+        <div><b>Che cosa nasconde</b>I soggetti non sono un vocabolario controllato: i due canti dell'Inferno non hanno il soggetto «Inferno». La posizione dei nodi la calcola un algoritmo e le distanze non vogliono dire nulla. Un legame motivato e una parola chiave in comune finiscono nello stesso disegno.</div>
+      </div>
+    </section>
+
+    <!-- ============ 5. PIÙ VISTE CON PALLADIO ============ -->
+    <section class="vis" id="palladio">
+      <h2>5. Mappa, rete e tempo insieme con Palladio</h2>
+      <p class="domanda">Che cosa cambia nei luoghi e nelle relazioni se guardo un solo periodo?</p>
+      <p><a href="https://hdlab.stanford.edu/palladio/">Palladio</a>, dello Stanford Humanities + Design Lab, carica una tabella e ne mostra più viste collegate: mappa, rete, tabella e galleria, con filtri per tempo e per categoria. Filtrare in una vista cambia tutte le altre.</p>
+      <ol class="passi-vis">
+        <li>Scarica la tabella per Palladio, costruita da <code>dati.js</code>: <button type="button" id="scarica-palladio">CSV per Palladio</button>. Le coordinate sono in una sola colonna, «latitudine,longitudine», come chiede Palladio; i soggetti sono separati da punto e virgola.</li>
+        <li>Su Palladio scegli <i>Start</i> e trascina il file nella finestra. Clicca sulla colonna <b>soggetti</b> e indica il punto e virgola come separatore dei valori multipli; controlla che <b>coordinate</b> sia riconosciuta come coordinate e <b>anno</b> come data.</li>
+        <li><i>Map</i>: luoghi come punti, con <b>coordinate</b>. <i>Graph</i>: <b>titolo</b> come sorgente e <b>soggetti</b> come destinazione, la stessa rete di Gephi.</li>
+        <li>Aggiungi un filtro <i>Timeline</i> su <b>anno</b> e trascina la selezione: guarda come cambiano insieme mappa e rete.</li>
+      </ol>
+      <div class="commento">
+        <div><b>Domanda</b>Che cosa cambia nei luoghi e nelle relazioni se guardo un solo periodo?</div>
+        <div><b>Che cosa mostra</b>Selezionando il Quattrocento la mappa si riduce a Firenze e la rete ai ritratti e alla Voragine; selezionando l'Ottocento restano Parigi, Doré e Scheffer, legati dal soggetto «Inferno».</div>
+        <div><b>Che cosa nasconde</b>Palladio lavora su una tabella piatta: dei collegamenti restano solo i titoli, senza tipo, passo e motivazione. Il progetto si salva in un file sul computer: non si incorpora nel sito, si documenta con delle schermate.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenitore">
+      <p>Dati: <a href="../dati/dati.js">dati/dati.js</a>. Mappa: Leaflet e OpenStreetMap. Grafico: RAWGraphs. Linea del tempo: TimelineJS di Knight Lab. Rete: Gephi. Viste collegate: Palladio.</p>
+    </div>
+  </footer>
+
+  <!-- I dati del catalogo: lo stesso file che usa il sito dell'esercizio 3 -->
+  <script src="../dati/dati.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@knight-lab/timelinejs@3.9.13/dist/js/timeline.js"></script>
+  <script>
+    /* =================================================================
+       Le coordinate dei luoghi. dati.js contiene solo i nomi: le
+       coordinate vengono da Wikidata (proprietà P625). Il campo
+       "approssimato" segnala un luogo che è un'area, non un punto.
+       ================================================================= */
+    const LUOGHI = {
+      "Firenze": { lat: 43.7696, lon: 11.2558, wikidata: "Q2044" },
+      "Parigi":  { lat: 48.8567, lon: 2.3508,  wikidata: "Q90" },
+      "Ravenna": { lat: 44.4175, lon: 12.1997, wikidata: "Q13364" },
+      "Italia":  { lat: 42.5,    lon: 12.5,    wikidata: "Q38", approssimato: true }
+    };
+
+    // Rende sicuro un testo da inserire nell'HTML (come esc() nel kit)
+    const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    // Il link alla scheda del record nel catalogo
+    const scheda = r => `../index.html#/record/${encodeURIComponent(r.id)}`;
+
+    document.querySelector("#titolo-collezione").textContent = CATALOGO.titolo;
+
+    /* ---------- 1. Leaflet ---------- */
+    const mappa = L.map("mappa").setView([46, 9], 5);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(mappa);
+
+    // Raggruppa i record per luogo: un segnaposto per luogo, con tutti i suoi titoli
+    const perLuogo = {};
+    RECORD.forEach(r => (perLuogo[r.luogo] = perLuogo[r.luogo] || []).push(r));
+    const senzaCoordinate = [];
+    Object.entries(perLuogo).forEach(([nome, recs]) => {
+      const p = LUOGHI[nome];
+      if (!p) { senzaCoordinate.push(nome); return; }
+      const fumetto = `<b>${esc(nome)}</b>${p.approssimato ? " <i>(luogo approssimato)</i>" : ""}<ul style="padding-left:18px;margin:6px 0 0">` +
+        recs.map(r => `<li><a href="${scheda(r)}">${esc(r.titolo)}</a> (${esc(r.datazione)})</li>`).join("") + "</ul>";
+      const stile = p.approssimato
+        ? { radius: 14, color: "#9A640E", weight: 2, dashArray: "4 4", fillOpacity: 0.15 }
+        : { radius: 8 + recs.length * 3, color: "#8C2B22", weight: 2, fillOpacity: 0.6 };
+      L.circleMarker([p.lat, p.lon], stile).addTo(mappa).bindPopup(fumetto);
+    });
+    document.querySelector("#legenda-mappa").textContent =
+      "Un cerchio per luogo, più grande se i record sono di più; tratteggiato se il luogo è approssimato. Clic sul cerchio per i titoli." +
+      (senzaCoordinate.length ? ` Mancano le coordinate di: ${senzaCoordinate.join(", ")}.` : "");
+
+    /* ---------- Un aiuto per scaricare un file creato dalla pagina ---------- */
+    function scarica(nome, testo, tipo) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([testo], { type: tipo }));
+      a.download = nome;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+    const cella = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? "");
+
+    /* ---------- 2. Il CSV per RAWGraphs ---------- */
+    document.querySelector("#scarica-raw").addEventListener("click", () => {
+      const righe = [["titolo", "anno", "tipologia", "tipo"], ...RECORD.map(r => [r.titolo, r.anno, r.tipologia, r.tipo])];
+      scarica("collezione-rawgraphs.csv", righe.map(r => r.map(cella).join(",")).join("\n"), "text/csv");
+    });
+
+    /* ---------- 3. TimelineJS ---------- */
+    // Ogni record diventa un evento: anno, titolo, descrizione, gruppo, immagine
+    const eventi = RECORD.map(r => ({
+      start_date: { year: r.anno },
+      display_date: r.datazione,
+      text: {
+        headline: `<a href="${scheda(r)}">${esc(r.titolo)}</a>`,
+        text: `<p>${esc(r.autore)}, ${esc(r.luogo)}</p><p>${esc(r.descrizione)}</p>`
+      },
+      group: r.tipo === "testo" ? "Testi" : "Opere",
+      media: r.immagine ? { url: "../" + r.immagine, caption: esc(r.alt), credit: esc(r.crediti) } : undefined
+    }));
+    new TL.Timeline("linea", {
+      title: { text: { headline: CATALOGO.titolo, text: `<p>${esc(CATALOGO.sottotitolo)}</p>` } },
+      events: eventi
+    }, { language: "it", start_at_slide: 1, hash_bookmark: false });
+
+    // Lo stesso contenuto nelle colonne del modello Google Sheets di TimelineJS
+    document.querySelector("#scarica-tl").addEventListener("click", () => {
+      const colonne = ["Year", "Month", "Day", "Time", "End Year", "End Month", "End Day", "End Time", "Display Date",
+                       "Headline", "Text", "Media", "Media Credit", "Media Caption", "Media Thumbnail", "Type", "Group", "Background"];
+      const righe = RECORD.map(r => [r.anno, "", "", "", "", "", "", "", r.datazione,
+        r.titolo, `${r.autore}, ${r.luogo}. ${r.descrizione}`,
+        r.immagine ? CATALOGO.indirizzoBase + r.immagine : "", r.crediti || "", r.alt || "", "", "",
+        r.tipo === "testo" ? "Testi" : "Opere", ""]);
+      scarica("collezione-timelinejs.csv", [colonne, ...righe].map(r => r.map(cella).join(",")).join("\n"), "text/csv");
+    });
+
+    /* ---------- 4. La rete in GEXF, il formato di Gephi ---------- */
+    // Nodi: i record e i loro soggetti. Archi: record → soggetto, e i collegamenti.
+    const xml = t => esc(t).replace(/'/g, "&apos;");
+    document.querySelector("#scarica-gexf").addEventListener("click", () => {
+      const colore = { oggetto: [224, 106, 91], testo: [143, 179, 224], soggetto: [184, 168, 148] };
+      const nodo = (id, etichetta, tipo, anno) =>
+        `      <node id="${xml(id)}" label="${xml(etichetta)}"><attvalues><attvalue for="tipo" value="${tipo}"/>` +
+        (anno !== undefined ? `<attvalue for="anno" value="${anno}"/>` : "") +
+        `</attvalues><viz:color r="${colore[tipo][0]}" g="${colore[tipo][1]}" b="${colore[tipo][2]}"/></node>`;
+      const nodi = RECORD.map(r => nodo(r.id, r.titolo, r.tipo, r.anno));
+      const soggetti = [...new Set(RECORD.flatMap(r => r.soggetti || []))];
+      soggetti.forEach(s => nodi.push(nodo("S:" + s, s, "soggetto")));
+      const archi = [];
+      RECORD.forEach(r => (r.soggetti || []).forEach(s => archi.push([r.id, "S:" + s, "soggetto", 1])));
+      COLLEGAMENTI.forEach(c => archi.push([c.testo, c.oggetto, c.tipo, 4]));
+      const gexf = `<?xml version="1.0" encoding="UTF-8"?>
+<gexf xmlns="http://gexf.net/1.3" xmlns:viz="http://gexf.net/1.3/viz" version="1.3">
+  <meta><description>${xml(CATALOGO.titolo)}: record, soggetti e collegamenti</description></meta>
+  <graph defaultedgetype="undirected">
+    <attributes class="node"><attribute id="tipo" title="tipo" type="string"/><attribute id="anno" title="anno" type="integer"/></attributes>
+    <attributes class="edge"><attribute id="relazione" title="relazione" type="string"/></attributes>
+    <nodes>
+${nodi.join("\n")}
+    </nodes>
+    <edges>
+${archi.map(([a, b, rel, peso], i) => `      <edge id="e${i}" source="${xml(a)}" target="${xml(b)}" weight="${peso}"><attvalues><attvalue for="relazione" value="${rel}"/></attvalues></edge>`).join("\n")}
+    </edges>
+  </graph>
+</gexf>
+`;
+      scarica("collezione.gexf", gexf, "application/xml");
+    });
+
+    /* ---------- 5. La tabella per Palladio ---------- */
+    // Una riga per record. Le coordinate vengono dall'oggetto LUOGHI, scritte come
+    // Palladio le vuole: latitudine e longitudine nella stessa cella, separate da una virgola.
+    document.querySelector("#scarica-palladio").addEventListener("click", () => {
+      const titoloDi = id => (RECORD.find(r => r.id === id) || {}).titolo || id;
+      const righe = RECORD.map(r => {
+        const p = LUOGHI[r.luogo];
+        const collegati = COLLEGAMENTI.filter(c => c.testo === r.id || c.oggetto === r.id)
+          .map(c => titoloDi(c.testo === r.id ? c.oggetto : c.testo));
+        return [r.titolo, r.autore, r.tipo, r.tipologia, r.anno, r.luogo, p ? `${p.lat},${p.lon}` : "",
+                (r.soggetti || []).join(";"), collegati.join(";")];
+      });
+      const intestazione = ["titolo", "autore", "tipo", "tipologia", "anno", "luogo", "coordinate", "soggetti", "collegato_a"];
+      scarica("collezione-palladio.csv", [intestazione, ...righe].map(r => r.map(cella).join(",")).join("\n"), "text/csv");
+    });
+  </script>
+</body>
+</html>
