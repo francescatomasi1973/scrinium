@@ -1,0 +1,89 @@
+/* =====================================================================
+   Lo stile della scheda dell'Infinito.
+   I colori e i caratteri sono scritti una volta sola, come variabili:
+   per cambiarli basta cambiare queste righe.
+   ===================================================================== */
+
+:root {
+  --sfondo: #F4F1EA;      /* carta chiara */
+  --inchiostro: #23262B;  /* il testo */
+  --tenue: #5E6168;       /* testo secondario */
+  --filetto: #D6D0C3;     /* linee e bordi */
+  --accento: #3B5A7A;     /* blu: link e dettagli */
+  --testo: 'EB Garamond', Georgia, serif;
+  --interfaccia: 'Work Sans', Verdana, sans-serif;
+}
+
+/* La pagina */
+body {
+  margin: 0 auto;
+  max-width: 760px;           /* una colonna sola, comoda da leggere */
+  padding: 0 20px;
+  background: var(--sfondo);
+  color: var(--inchiostro);
+  font-family: var(--interfaccia);
+  font-size: 17px;
+  line-height: 1.6;
+}
+a { color: var(--accento); }
+
+/* L'intestazione */
+header { padding: 32px 0 24px; border-bottom: 2px solid var(--inchiostro); }
+.occhiello { margin: 0; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--accento); }
+h1 { font-family: var(--testo); font-weight: 400; font-style: italic; font-size: 3.4rem; line-height: 1.1; margin: 8px 0 4px; }
+.autore { margin: 0; font-family: var(--testo); font-size: 1.3rem; color: var(--tenue); }
+
+/* Le sezioni */
+section { padding: 32px 0; border-bottom: 1px solid var(--filetto); }
+h2 { font-size: .9rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--tenue); margin: 0 0 16px; }
+
+/* I metadati: nome del campo a sinistra, valore a destra */
+.metadati { display: grid; grid-template-columns: 9rem 1fr; gap: 6px 16px; margin: 0; }
+.metadati dt { font-weight: 600; color: var(--tenue); font-size: .9rem; padding-top: 2px; }
+.metadati dd { margin: 0; }
+
+/* I versi: il numero lo scrive il browser, perché sono una lista ordinata */
+.versi { font-family: var(--testo); font-size: 1.3rem; line-height: 1.7; padding-left: 3rem; margin: 0; }
+.versi li::marker { font-family: var(--interfaccia); font-size: .75rem; color: var(--tenue); }
+/* Solo un numero ogni cinque versi: gli altri numeri diventano trasparenti */
+.versi li:not(:nth-child(5n))::marker { color: transparent; }
+
+/* L'elenco dei file */
+.file { list-style: none; padding: 0; margin: 0; }
+.file li { padding: 8px 0; border-top: 1px dashed var(--filetto); }
+.file a { font-weight: 600; }
+.file span { display: block; color: var(--tenue); font-size: .9rem; }
+
+/* Il riquadro di Voyant Tools */
+.voyant { width: 100%; height: 420px; border: 1px solid var(--filetto); background: #FFFFFF; }
+.nota { color: var(--tenue); font-size: .9rem; }
+
+/* Il piè di pagina */
+footer { padding: 24px 0 48px; color: var(--tenue); font-size: .85rem; }
+
+/* Sugli schermi stretti i metadati vanno uno sotto l'altro */
+@media (max-width: 560px) {
+  .metadati { grid-template-columns: 1fr; }
+  .metadati dd { margin-bottom: 8px; }
+  h1 { font-size: 2.6rem; }
+}
+
+/* Il menu in alto, comune alle tre pagine */
+nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 32px; font-size: .9rem; }
+nav a { color: var(--tenue); text-decoration: none; }
+nav a:hover { color: var(--accento); text-decoration: underline; }
+/* aria-current="page" segna la pagina in cui ci si trova */
+nav a[aria-current="page"] { color: var(--inchiostro); font-weight: 600; }
+
+/* L'immagine dell'oggetto e la sua didascalia */
+figure { margin: 0; }
+figure img { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; margin: 0 auto; background: #FFFFFF; border: 1px solid var(--filetto); }
+figcaption { margin-top: 8px; font-size: .85rem; color: var(--tenue); text-align: center; }
+
+/* La pagina iniziale: le due schede affiancate */
+.schede { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.schede a { display: block; padding: 20px; border: 1px solid var(--filetto); background: #FFFFFF; color: var(--inchiostro); text-decoration: none; }
+.schede a:hover { border-color: var(--accento); }
+.schede strong { display: block; font-family: var(--testo); font-size: 1.5rem; font-weight: 400; font-style: italic; }
+.schede span { color: var(--tenue); font-size: .9rem; }
+@media (max-width: 560px) { .schede { grid-template-columns: 1fr; } }

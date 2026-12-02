@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'infinito · Giacomo Leopardi · Scheda</title>
+  <!-- I caratteri, da Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;600&display=swap">
+  <!-- Il foglio di stile esterno: tutto l'aspetto della pagina è lì -->
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+<!-- =====================================================================
+     ESERCIZIO 1: la tua scheda online. La scheda di un TESTO.
+     Una pagina HTML con il foglio di stile esterno (stile.css),
+     i link ai dati (schema in CSV, scheda in CSV e JSON) e una
+     visualizzazione di Voyant Tools inserita con un <iframe>.
+     La scheda di un oggetto, con l'immagine, è in oggetto.html.
+     ===================================================================== -->
+
+<header>
+  <!-- Il menu: le due schede e la pagina iniziale -->
+  <nav aria-label="Schede">
+    <a href="index.html">Esercizio 1</a>
+    <a href="testo.html" aria-current="page">Il testo</a>
+    <a href="oggetto.html">L'oggetto</a>
+  </nav>
+  <p class="occhiello">Esercizio 1 · Scheda di un testo</p>
+  <h1>L'infinito</h1>
+  <p class="autore">Giacomo Leopardi, 1819</p>
+</header>
+
+<main>
+
+  <!-- ===================== I METADATI ===================== -->
+  <section>
+    <h2>La scheda</h2>
+    <!-- Una lista di definizioni: <dt> è il nome del campo, <dd> il valore -->
+    <dl class="metadati">
+      <dt>Identificativo</dt><dd>TXT-0007</dd>
+      <dt>Tipo</dt><dd>testo</dd>
+      <dt>Titolo</dt><dd>L'infinito</dd>
+      <dt>Autore</dt><dd>Giacomo Leopardi</dd>
+      <dt>Datazione</dt><dd>1819</dd>
+      <dt>Luogo</dt><dd>Recanati</dd>
+      <dt>Tipologia</dt><dd>Lirica</dd>
+      <dt>Forma</dt><dd>Idillio in endecasillabi sciolti</dd>
+      <dt>Soggetti</dt><dd>infinito, silenzio, paesaggio</dd>
+      <dt>Descrizione</dt><dd>Dalla siepe che esclude l'orizzonte nasce l'immaginazione di spazi interminati.</dd>
+      <dt>Fonte</dt><dd><cite>Canti</cite>, Firenze, Piatti, 1831</dd>
+      <dt>Licenza</dt><dd>Pubblico dominio</dd>
+    </dl>
+  </section>
+
+  <!-- ===================== IL TESTO ===================== -->
+  <section>
+    <h2>Il testo</h2>
+    <!-- Ogni verso è un elemento della lista ordinata: i numeri li scrive il browser -->
+    <ol class="versi">
+      <li>Sempre caro mi fu quest'ermo colle,</li>
+      <li>e questa siepe, che da tanta parte</li>
+      <li>dell'ultimo orizzonte il guardo esclude.</li>
+      <li>Ma sedendo e mirando, interminati</li>
+      <li>spazi di là da quella, e sovrumani</li>
+      <li>silenzi, e profondissima quiete</li>
+      <li>io nel pensier mi fingo; ove per poco</li>
+      <li>il cor non si spaura. E come il vento</li>
+      <li>odo stormir tra queste piante, io quello</li>
+      <li>infinito silenzio a questa voce</li>
+      <li>vo comparando: e mi sovvien l'eterno,</li>
+      <li>e le morte stagioni, e la presente</li>
+      <li>e viva, e il suon di lei. Così tra questa</li>
+      <li>immensità s'annega il pensier mio:</li>
+      <li>e il naufragar m'è dolce in questo mare.</li>
+    </ol>
+  </section>
+
+  <!-- ===================== I DATI ===================== -->
+  <section>
+    <h2>I dati</h2>
+    <p>La stessa scheda in formati che una macchina può leggere. Lo schema dice quali campi ha la scheda e con quali regole si compilano.</p>
+    <!-- L'attributo download chiede al browser di scaricare il file invece di aprirlo -->
+    <ul class="file">
+      <li><a href="dati/schema.csv" download>schema.csv</a> <span>lo schema, comune alle due schede: un campo per riga, con tipo, obbligatorietà, a che cosa si applica e regola</span></li>
+      <li><a href="dati/testo.csv" download>testo.csv</a> <span>la scheda in CSV: una riga di intestazione e una riga di dati</span></li>
+      <li><a href="dati/testo.json" download>testo.json</a> <span>la scheda in JSON: coppie campo–valore, i soggetti come lista</span></li>
+      <li><a href="testo/infinito.txt" download>infinito.txt</a> <span>il testo semplice, letto da Voyant Tools</span></li>
+    </ul>
+  </section>
+
+  <!-- ===================== VOYANT TOOLS ===================== -->
+  <section>
+    <h2>Le parole del testo con Voyant Tools</h2>
+    <p>La nuvola di parole di Cirrus, uno degli strumenti di Voyant: più una parola è frequente, più è grande. Passandoci sopra con il mouse si legge quante volte compare.</p>
+    <!-- Un <iframe> mostra dentro questa pagina un'altra pagina web.
+         Nell'indirizzo:
+         - tool/Cirrus/ è lo strumento di Voyant da mostrare;
+         - input= è l'indirizzo del testo da analizzare: il file infinito.txt
+           pubblicato su GitHub Pages. Per questo la nuvola compare solo
+           quando la pagina e il testo sono online. -->
+    <iframe class="voyant"
+      src="https://voyant-tools.org/tool/Cirrus/?input=https://francescatomasi1973.github.io/scrinium/esercizi/esercizio-1/testo/infinito.txt"
+      title="Voyant Tools, Cirrus: nuvola delle parole più frequenti dell'Infinito"></iframe>
+    <p class="nota">Il testo intero in Voyant, con tutti gli strumenti:
+      <a href="https://voyant-tools.org/?input=https://francescatomasi1973.github.io/scrinium/esercizi/esercizio-1/testo/infinito.txt">apri in Voyant Tools</a>.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Testo di pubblico dominio. Scheda realizzata per il corso di informatica umanistica.
+    <a href="https://github.com/francescatomasi1973/scrinium/tree/main/esercizi/esercizio-1">I file su GitHub</a></p>
+</footer>
+
+</body>
+</html>

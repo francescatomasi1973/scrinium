@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gexf xmlns="http://gexf.net/1.3" xmlns:viz="http://gexf.net/1.3/viz" version="1.3">
+  <meta><creator>Scrinium, esercizio 3</creator><description>Rete dei record di «Dante tra testi e immagini»: record, soggetti e collegamenti, da dati/dati.js</description></meta>
+  <graph defaultedgetype="undirected">
+    <attributes class="node">
+      <attribute id="tipo" title="tipo" type="string"/>
+      <attribute id="tipologia" title="tipologia" type="string"/>
+      <attribute id="anno" title="anno" type="integer"/>
+    </attributes>
+    <attributes class="edge">
+      <attribute id="relazione" title="relazione" type="string"/>
+      <attribute id="nota" title="nota" type="string"/>
+    </attributes>
+    <nodes>
+      <node id="OGG-D01" label="Dante, Firenze e i tre regni della Divina Commedia"><attvalues><attvalue for="tipo" value="oggetto"/><attvalue for="tipologia" value="Dipinto"/><attvalue for="anno" value="1465"/></attvalues><viz:color r="224" g="106" b="91"/><viz:size value="14"/><viz:position x="423.4" y="-455.8" z="0"/></node>
+      <node id="OGG-D02" label="Voragine infernale (Mappa dell'Inferno)"><attvalues><attvalue for="tipo" value="oggetto"/><attvalue for="tipologia" value="Disegno"/><attvalue for="anno" value="1488"/></attvalues><viz:color r="224" g="106" b="91"/><viz:size value="14"/><viz:position x="481.9" y="-335.8" z="0"/></node>
+      <node id="OGG-D03" label="Dante Alighieri, dal ciclo degli Uomini e donne illustri"><attvalues><attvalue for="tipo" value="oggetto"/><attvalue for="tipologia" value="Dipinto murale"/><attvalue for="anno" value="1449"/></attvalues><viz:color r="224" g="106" b="91"/><viz:size value="14"/><viz:position x="183.8" y="-547.8" z="0"/></node>
+      <node id="OGG-D04" label="Francesca da Rimini"><attvalues><attvalue for="tipo" value="oggetto"/><attvalue for="tipologia" value="Dipinto"/><attvalue for="anno" value="1835"/></attvalues><viz:color r="224" g="106" b="91"/><viz:size value="14"/><viz:position x="618.6" y="-209.6" z="0"/></node>
+      <node id="OGG-D05" label="L'Inferno di Dante Alighieri colle figure di Gustavo Doré"><attvalues><attvalue for="tipo" value="oggetto"/><attvalue for="tipologia" value="Libro illustrato"/><attvalue for="anno" value="1861"/></attvalues><viz:color r="224" g="106" b="91"/><viz:size value="14"/><viz:position x="314.3" y="-226.0" z="0"/></node>
+      <node id="TXT-D01" label="Inferno, canto I, vv. 1-12"><attvalues><attvalue for="tipo" value="testo"/><attvalue for="tipologia" value="Poema"/><attvalue for="anno" value="1307"/></attvalues><viz:color r="143" g="179" b="224"/><viz:size value="14"/><viz:position x="558.6" y="-404.4" z="0"/></node>
+      <node id="TXT-D02" label="Inferno, canto V, vv. 100-107"><attvalues><attvalue for="tipo" value="testo"/><attvalue for="tipologia" value="Poema"/><attvalue for="anno" value="1307"/></attvalues><viz:color r="143" g="179" b="224"/><viz:size value="14"/><viz:position x="666.0" y="-148.7" z="0"/></node>
+      <node id="TXT-D03" label="Paradiso, canto XXXIII, vv. 142-145"><attvalues><attvalue for="tipo" value="testo"/><attvalue for="tipologia" value="Poema"/><attvalue for="anno" value="1320"/></attvalues><viz:color r="143" g="179" b="224"/><viz:size value="14"/><viz:position x="940.0" y="-158.2" z="0"/></node>
+      <node id="S:ritratto" label="ritratto"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="8"/><viz:position x="285.3" y="-497.8" z="0"/></node>
+      <node id="S:Firenze" label="Firenze"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="6"/><viz:position x="489.1" y="-520.6" z="0"/></node>
+      <node id="S:aldilà" label="aldilà"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="8"/><viz:position x="373.9" y="-390.9" z="0"/></node>
+      <node id="S:Inferno" label="Inferno"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="10"/><viz:position x="485.9" y="-260.5" z="0"/></node>
+      <node id="S:cartografia" label="cartografia"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="6"/><viz:position x="318.1" y="-329.5" z="0"/></node>
+      <node id="S:uomini illustri" label="uomini illustri"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="6"/><viz:position x="100.0" y="-600.0" z="0"/></node>
+      <node id="S:Paolo e Francesca" label="Paolo e Francesca"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="8"/><viz:position x="534.8" y="-153.1" z="0"/></node>
+      <node id="S:amore" label="amore"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="10"/><viz:position x="781.5" y="-185.1" z="0"/></node>
+      <node id="S:illustrazione" label="illustrazione"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="6"/><viz:position x="141.2" y="-224.4" z="0"/></node>
+      <node id="S:editoria" label="editoria"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="6"/><viz:position x="219.3" y="-168.6" z="0"/></node>
+      <node id="S:selva" label="selva"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="6"/><viz:position x="715.3" y="-390.4" z="0"/></node>
+      <node id="S:smarrimento" label="smarrimento"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="6"/><viz:position x="725.2" y="-434.6" z="0"/></node>
+      <node id="S:viaggio" label="viaggio"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="6"/><viz:position x="635.4" y="-461.5" z="0"/></node>
+      <node id="S:morte" label="morte"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="6"/><viz:position x="643.6" y="-80.0" z="0"/></node>
+      <node id="S:visione" label="visione"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="6"/><viz:position x="1012.2" y="-96.4" z="0"/></node>
+      <node id="S:stelle" label="stelle"><attvalues><attvalue for="tipo" value="soggetto"/><attvalue for="tipologia" value=""/></attvalues><viz:color r="184" g="168" b="148"/><viz:size value="6"/><viz:position x="1100.0" y="-174.3" z="0"/></node>
+    </nodes>
+    <edges>
+      <edge id="e0" source="OGG-D01" target="S:ritratto" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e1" source="OGG-D01" target="S:Firenze" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e2" source="OGG-D01" target="S:aldilà" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e3" source="OGG-D01" target="TXT-D01" weight="4"><attvalues><attvalue for="relazione" value="illustra"/><attvalue for="nota" value="Nel dipinto del Duomo Dante regge la Commedia aperta proprio sul primo verso: l'immagine cita il testo."/></attvalues></edge>
+      <edge id="e4" source="OGG-D02" target="S:Inferno" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e5" source="OGG-D02" target="S:cartografia" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e6" source="OGG-D02" target="S:aldilà" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e7" source="OGG-D02" target="TXT-D01" weight="4"><attvalues><attvalue for="relazione" value="contesto"/><attvalue for="nota" value="Il foglio della Voragine ha sul retro l'illustrazione del primo canto: la mappa mostra dove porta il viaggio che comincia nella selva."/></attvalues></edge>
+      <edge id="e8" source="OGG-D03" target="S:ritratto" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e9" source="OGG-D03" target="S:uomini illustri" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e10" source="OGG-D04" target="S:Paolo e Francesca" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e11" source="OGG-D04" target="S:amore" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e12" source="OGG-D04" target="S:Inferno" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e13" source="OGG-D04" target="TXT-D02" weight="4"><attvalues><attvalue for="relazione" value="illustra"/><attvalue for="nota" value="Scheffer dipinge i due amanti uniti nella bufera del secondo cerchio, guardati da Dante e Virgilio: è la scena del canto V."/></attvalues></edge>
+      <edge id="e14" source="OGG-D05" target="S:Inferno" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e15" source="OGG-D05" target="S:illustrazione" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e16" source="OGG-D05" target="S:editoria" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e17" source="TXT-D01" target="S:selva" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e18" source="TXT-D01" target="S:smarrimento" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e19" source="TXT-D01" target="S:viaggio" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e20" source="TXT-D02" target="S:Paolo e Francesca" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e21" source="TXT-D02" target="S:amore" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e22" source="TXT-D02" target="S:morte" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e23" source="TXT-D03" target="S:visione" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e24" source="TXT-D03" target="S:amore" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+      <edge id="e25" source="TXT-D03" target="S:stelle" weight="1"><attvalues><attvalue for="relazione" value="soggetto"/></attvalues></edge>
+    </edges>
+  </graph>
+</gexf>
