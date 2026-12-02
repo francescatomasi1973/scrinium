@@ -17,6 +17,6 @@ Alla fine del corso questo diario diventa un documento utile a descrivere cosa h
 | 26/11/2026 | 10 | Modulo 3 - Rivediamo tutti i file di esercizio 2 e avviamoci a capire js | --- |
 | 30/11/2026 | 11 | Modulo 3 - Lavoriamo al kit e ai file .js | --- |
 | 1/12/2026 | 12 | Modulo 3 - Visualizzazioni e WCAG | --- |
-| 3/12/2026 | 13 | Modulo 4 - Produrre la documentazione | --- |
-| 14/12/2026 | 14 | Modulo 4 - Laboratorio di scrittura | --- |
-| 15/12/2026 | 15 | Ultima lezione recap  | --- |
+| 3/12/2026 | 13 | Modulo 3 - Rivediamo esercizio 3, testiamo visualizzazioni e capiamo cosa ci manca | --- |
+| 14/12/2026 | 14 | Modulo 4 - Documentazione e laboratorio di scrittura | --- |
+| 15/12/2026 | 15 | Modulo 4 - Ultima lezione di recap  | --- |
