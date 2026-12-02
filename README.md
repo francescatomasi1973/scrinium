@@ -8,7 +8,7 @@ La cartella `Slide/` è il materiale didattico del corso.
 
 ## esercizi
 
-La cartella `Esercizi/` raccoglie l'elenco degli esercizi d'esame e dei lavori in aula.
+La cartella `Esercizi/` raccoglie l'elenco degli esercizi d'esame e dei lavori in aula. Dovrà essere presentata il giorno dell'esame assieme al proprio progetto.
 
 ## applicazione Web
 Ci sono due cartelle con la stessa applicazione Web "Scrinium" con due diversi gradi di complessità. Per l'esame si sceglie **una sola** delle due modalità. E' preferibile lavorare al **kit**.
