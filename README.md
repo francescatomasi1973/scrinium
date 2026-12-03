@@ -61,12 +61,11 @@ In più rispetto al kit ci sono i filtri a faccette, la mappa, il lettore dei te
 
 ## Come si usa
 
-1. Scegli la cartella del tuo percorso e scaricala sul tuo computer.
-2. Lavora su homepage, dati e stile.
-3. Compila diario, README, esercizi e scheda del dataset.
-4. Carica tutti i file in un repository GitHub e attiva GitHub Pages.
+1. Scarica file e cartelle sul tuo computer.
+2. Lavora su tutto quanto richiesto per l'esame.
+4. Carica tutti i file in un tuo repository GitHub e attiva GitHub Pages.
 
-Nulla vieta di creare un'intera applicazione Web ex novo, basta che rispetti i requisiti descritti e che, chi presenta, sia in grado di spiegare, anche a livello di codice, le scelte fatte. 
+Nulla vieta di creare un'intera applicazione Web ex novo, basta che rispetti i requisiti descritti e che, chi presenta, sia in grado di **spiegare, anche a livello di codice, le scelte fatte**. 
 
 All'esame non si consegna nulla prima: si mostra tutto all'orale, dal proprio repository e si arriva con URL dell'applicazione.
 
