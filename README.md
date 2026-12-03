@@ -48,7 +48,8 @@ Il catalogo completo usato come modello in tutto il corso, in un unico file.
 | `dataset.md` | Modello della scheda del dataset | Sì: lo compili |
 | `diario.md` | Modello del diario di progetto | Sì: una riga a ogni lezione |
 
-In più rispetto al kit ci sono i filtri a faccette, la mappa, il lettore dei testi con il profilo lessicale, le concordanze, la rete dei collegamenti, la pagina Dataset e l'esportazione RDF secondo CIDOC-CRM e LRMoo. Su GitHub Pages il sito funziona senza l'archivio condiviso di claude.ai: le schede aggiunte dagli utenti restano salvate nel browser di chi le inserisce, e la documentazione deve chiarire questo aspetto.
+In più rispetto al kit ci sono i filtri a faccette, la mappa, il lettore dei testi con il profilo lessicale, le concordanze, la rete dei collegamenti, la pagina Dataset e l'esportazione RDF secondo CIDOC-CRM e LRMoo. **Vanno aggiunti in autonomia**: il collegamento all'edizione in XML/TEI e nuove visualizzazioni con gli strumenti visti a lezione.
+Su GitHub Pages il sito funziona senza l'archivio condiviso di claude.ai: le schede aggiunte dagli utenti restano salvate nel browser di chi le inserisce, e la documentazione deve chiarire questo aspetto.
 
 ## Come si usa
 
