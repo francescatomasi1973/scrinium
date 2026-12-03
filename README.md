@@ -12,8 +12,8 @@ La cartella `Esercizi/` raccoglie l'elenco degli esercizi d'esame e dei lavori i
 - [Esercizio 1](https://francescatomasi1973.github.io/scrinium/esercizi/esercizio-1)
 - [Esercizio 2](https://francescatomasi1973.github.io/scrinium/esercizi/esercizio-2)
 - [Esercizio 3](https://francescatomasi1973.github.io/scrinium/esercizi/esercizio-3)
-- [Esercizio 4](https://francescatomasi1973.github.io/scrinium/esercizi/esercizio-4/README.md)
-- [Esercizio 4](https://francescatomasi1973.github.io/scrinium/esercizi/esercizio-4/dataset.md)
+- [Esercizio 4](https://francescatomasi1973.github.io/scrinium/esercizi/esercizio-4/README.md) - visualizzazione raw (codice). Per la visualizzazione utente guarda direttamente nella cartella
+- [Esercizio 4](https://francescatomasi1973.github.io/scrinium/esercizi/esercizio-4/dataset.md) - visualizzazione raw (codice). Per la visualizzazione utente guarda direttamente nella cartella
 
 ## applicazione Web
 Ci sono due cartelle con la stessa applicazione Web "Scrinium" con due diversi gradi di complessità. Per l'esame si sceglie **una sola** delle due modalità. E' preferibile lavorare al **kit**.
